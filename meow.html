@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Tides - Life in Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       STORMY WATERS COLOR SYSTEM
+       ============================================ */
+    :root {
+      --primary: #3A506B;
+      --secondary: #5C7A99;
+      --dark: #0B132B;
+      --light: #FFFFFF;
+      --accent: #6C9BD1;
+      --success: #5BC0BE;
+      --warning: #FFB845;
+      --danger: #f0a79e;
+      --line: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --input-bg: rgba(11, 19, 43, 0.5);
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --text-meta: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* ============================================
+       RESET & BASE STYLES
+       ============================================ */
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      margin: 0; 
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif; 
+      color: var(--text-primary);
+      background:
+        radial-gradient(900px 600px at 20% 10%, rgba(108,155,209,.15), transparent 60%),
+        radial-gradient(800px 500px at 80% 90%, rgba(58,80,107,.25), transparent 55%),
+        linear-gradient(180deg, var(--dark) 0%, #1a2847 50%, var(--dark) 100%);
+      background-attachment: fixed; 
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    
+    /* ============================================
+       TYPOGRAPHY SYSTEM
+       ============================================ */
+    h1, h2 { 
+      font-family: "Inter", sans-serif; 
+      font-weight: 700; 
+      letter-spacing: -.02em; 
+      margin: 0 0 .5rem; 
+      line-height: 1.2;
+    }
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.25rem; margin-top: 1.5rem; font-weight: 600; }
+    
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: .25rem;
+      background: linear-gradient(135deg, var(--light) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .lede { 
+      color: var(--text-secondary); 
+      margin: 0 0 1.25rem; 
+      font-size: .9375rem; 
+      line-height: 1.5;
+    }
+    
+    .meta { 
+      color: var(--text-meta); 
+      font-size: .8125rem; 
+      line-height: 1.4;
+    }
+    /* ============================================
+       LAYOUT
+       ============================================ */
+    .shell { 
+      max-width: 520px; 
+      margin: 0 auto; 
+      padding: 1rem 1rem 6rem; 
+    }
+    
+    .panel { 
+      display: none; 
+      animation: fadeIn 0.3s ease-in-out;
+    } 
+    
+    .panel.active { 
+      display: block; 
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* ============================================
+       CARD COMPONENTS
+       ============================================ */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(108,155,209,0.15);
+    }
+    
+    /* ============================================
+       BOTTOM NAVIGATION
+       ============================================ */
+    .tabs {
+      position: fixed; 
+      left: 0; 
+      right: 0; 
+      bottom: 0; 
+      z-index: 20;
+      display: grid; 
+      grid-template-columns: repeat(5, 1fr); 
+      gap: .25rem;
+      padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom));
+      background: rgba(11, 19, 43, 0.95); 
+      backdrop-filter: blur(20px); 
+      border-top: 1px solid var(--line);
+    }
+    
+    .tabs button {
+      background: transparent; 
+      border: 0; 
+      color: var(--text-meta);
+      font: inherit; 
+      font-size: .75rem; 
+      padding: .5rem .25rem; 
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .25rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    
+    .tabs button:active {
+      transform: scale(0.95);
+    }
+    
+    .tabs button .icon {
+      font-size: 1.5rem;
+      transition: transform 0.2s ease;
+    }
+    
+    .tabs button.active {
+      color: var(--light);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 12px rgba(58,80,107,0.4);
+    }
+    
+    .tabs button.active .icon {
+      transform: scale(1.1);
+    }
+    /* ============================================
+       STAT CARDS & CIRCULAR PROGRESS
+       ============================================ */
+    .grid-stats { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 1rem; 
+      margin: 1rem 0 1.5rem; 
+    }
+    
+    .stat {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      opacity: 0.8;
+    }
+    
+    .stat .label { 
+      display: block; 
+      font-size: .75rem; 
+      text-transform: uppercase; 
+      letter-spacing: .08em; 
+      color: var(--text-meta); 
+      margin-bottom: .5rem;
+      font-weight: 600;
+    }
+    
+    .stat .value { 
+      font-family: "Space Grotesk", sans-serif; 
+      font-size: 2rem; 
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--success));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: countUp 0.5s ease-out;
+    }
+    
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    /* ============================================
+       SUMMARY CARDS
+       ============================================ */
+    .summary { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+      gap: 1rem; 
+      margin-bottom: 1.5rem; 
+    }
+    
+    .summary > div { 
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .summary > div strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.5rem;
+      display: block;
+      margin-top: .25rem;
+      color: var(--light);
+    }
+    
+    /* ============================================
+       FORM COMPONENTS
+       ============================================ */
+    label { 
+      display: flex; 
+      flex-direction: column; 
+      gap: .4rem; 
+      font-size: .8125rem; 
+      font-weight: 500;
+      color: var(--text-secondary); 
+      margin-bottom: .75rem; 
+    }
+    
+    input, select, textarea {
+      font: inherit; 
+      border-radius: 10px; 
+      padding: .65rem .85rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--line);
+      color: var(--light);
+      width: 100%;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,155,209,0.1);
+      background: var(--input-bg);
+    }
+    
+    input::placeholder, textarea::placeholder {
+      color: var(--text-meta);
+    }
+    
+    textarea { 
+      min-height: 100px; 
+      resize: vertical; 
+      font-family: inherit;
+      line-height: 1.5;
+    }
+    
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    button.primary { 
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--light);
+      border: 0;
+      width: 100%;
+      margin-top: .5rem;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: .75rem 1rem;
+      min-height: 48px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(58,80,107,0.3);
+    }
+    
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(58,80,107,0.4);
+    }
+    
+    button.primary:active {
+      transform: translateY(0);
+    }
+    
+    button.danger { 
+      background: transparent;
+      border: 1.5px solid rgba(240,167,158,.45);
+      color: var(--danger);
+      padding: .5rem .75rem;
+      font-size: .8125rem;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 36px;
+    }
+    
+    button.danger:hover {
+      background: rgba(240,167,158,.1);
+      border-color: var(--danger);
+    }
+    
+    .row { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: .75rem; 
+    }
+    /* ============================================
+       LISTS & ITEMS
+       ============================================ */
+    .list { 
+      list-style: none; 
+      margin: 1rem 0 0; 
+      padding: 0; 
+    }
+    
+    .list li { 
+      display: flex; 
+      justify-content: space-between; 
+      gap: 1rem; 
+      align-items: flex-start; 
+      padding: 1rem;
+      margin-bottom: .5rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    
+    .list li:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(4px);
+    }
+    
+    .list li > div {
+      flex: 1;
+    }
+    
+    .list li strong {
+      color: var(--light);
+      font-weight: 600;
+      font-size: .9375rem;
+    }
+    
+    /* ============================================
+       PROGRESS BARS
+       ============================================ */
+    .progress { 
+      height: 10px; 
+      background: rgba(255, 255, 255, 0.08); 
+      border-radius: 999px; 
+      overflow: hidden; 
+      margin-top: .5rem; 
+      position: relative;
+    }
+    
+    .progress > span { 
+      display: block; 
+      height: 100%; 
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px rgba(108,155,209,0.5);
+    }
+    
+    /* ============================================
+       CHECKBOXES & TODOS
+       ============================================ */
+    .check { 
+      display: flex; 
+      gap: .75rem; 
+      align-items: center; 
+      padding: .75rem;
+      margin-bottom: .5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    
+    .check:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      cursor: pointer;
+      accent-color: var(--success);
+    }
+    
+    .check span {
+      flex: 1;
+      color: var(--text-primary);
+    }
+    
+    .check.done span { 
+      text-decoration: line-through; 
+      opacity: .5;
+      color: var(--text-meta);
+    }
+    
+    /* ============================================
+       TOAST NOTIFICATIONS
+       ============================================ */
+    .toast {
+      position: fixed; 
+      top: 1rem; 
+      left: 50%; 
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--light);
+      padding: .75rem 1.25rem;
+      border-radius: 999px; 
+      font-size: .875rem; 
+      font-weight: 600;
+      opacity: 0; 
+      pointer-events: none; 
+      transition: all 0.3s ease; 
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(58,80,107,0.4);
+      backdrop-filter: blur(10px);
+    }
+    
+    .toast.show { 
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* ============================================
+       MISC
+       ============================================ */
+    .note { 
+      font-size: .8125rem; 
+      color: var(--text-meta); 
+      margin-top: 1.5rem; 
+      padding-top: 1rem; 
+      border-top: 1px dashed var(--line);
+      line-height: 1.5;
+    }
+    
+    /* ============================================
+       MASCOT CONTAINER
+       ============================================ */
+    .mascot-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 1.5rem 0;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .mascot {
+      width: 120px;
+      height: 120px;
+    }
+    
+    /* ============================================
+       ONBOARDING OVERLAY
+       ============================================ */
+    .onboarding {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.98);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .onboarding.active {
+      display: flex;
+    }
+    
+    .onboarding-content {
+      max-width: 400px;
+      text-align: center;
+    }
+    
+    .onboarding h1 {
+      margin-bottom: 1rem;
+    }
+    
+    .onboarding-dots {
+      display: flex;
+      gap: .5rem;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+    
+    .onboarding-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-meta);
+      transition: all 0.3s ease;
+    }
+    
+    .onboarding-dot.active {
+      width: 24px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+    
+    /* ============================================
+       CELEBRATION MODAL
+       ============================================ */
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 99;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .celebration.active {
+      display: flex;
+    }
+    
+    .celebration-content {
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .celebration-emoji {
+      font-size: 5rem;
+      animation: bounce 0.5s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+    /* ============================================
+       EMPTY STATES
+       ============================================ */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-meta);
+    }
+    
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    
+    /* ============================================
+       LEVEL & STREAK INDICATORS
+       ============================================ */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: linear-gradient(135deg, var(--warning), #FFD700);
+      color: var(--dark);
+      padding: .4rem .75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .8125rem;
+      box-shadow: 0 4px 12px rgba(255,184,69,0.3);
+    }
+    
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+      color: white;
+      padding: .4rem .75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .8125rem;
+      box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div class="toast" id="toast"></div>
+  
+  <!-- Celebration Modal -->
+  <div class="celebration" id="celebration">
+    <div class="celebration-content">
+      <div class="celebration-emoji" id="celebration-emoji">🎉</div>
+      <h2 id="celebration-text">Great job!</h2>
+    </div>
+  </div>
+  
+  <!-- Onboarding Overlay -->
+  <div class="onboarding" id="onboarding">
+    <div class="onboarding-content">
+      <div class="mascot-container">
+        <svg class="mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6C9BD1;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#5BC0BE;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Wave body -->
+          <path d="M 20 70 Q 30 50, 45 55 T 75 55 T 100 70 L 100 90 Q 60 100, 20 90 Z" 
+                fill="url(#waveGradient)" opacity="0.9"/>
+          <path d="M 25 65 Q 35 48, 48 52 T 73 52 T 95 65" 
+                fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+          <!-- Eyes -->
+          <ellipse cx="45" cy="60" rx="8" ry="10" fill="#FFFFFF"/>
+          <ellipse cx="75" cy="60" rx="8" ry="10" fill="#FFFFFF"/>
+          <circle cx="47" cy="62" r="4" fill="#0B132B"/>
+          <circle cx="77" cy="62" r="4" fill="#0B132B"/>
+          <circle cx="48" cy="60" r="2" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="78" cy="60" r="2" fill="#FFFFFF" opacity="0.8"/>
+          <!-- Happy mouth -->
+          <path d="M 50 72 Q 60 78, 70 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+          <!-- Sparkles -->
+          <circle cx="25" cy="45" r="2" fill="#FFFFFF" opacity="0.7">
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="95" cy="50" r="2" fill="#FFFFFF" opacity="0.7">
+            <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="35" cy="35" r="1.5" fill="#FFFFFF" opacity="0.6">
+            <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+      <h1 id="onb-title">Welcome to Tides! 🌊</h1>
+      <p class="lede" id="onb-text">Track your body, mind, money, and goals—all in one place. Your data stays private and works offline.</p>
+      <div class="onboarding-dots">
+        <div class="onboarding-dot active"></div>
+        <div class="onboarding-dot"></div>
+        <div class="onboarding-dot"></div>
+      </div>
+      <button class="primary" onclick="nextOnboarding()">Get Started</button>
+    </div>
+  </div>
+  
+  <div class="shell">
+    <div class="brand">Tides</div>
+    <div class="meta" style="margin-bottom:1.5rem">🌊 Life in Flow · Works Offline · Your Data, Your Browser</div>
+
+    <section class="panel active" id="tab-home">
+      <!-- Mascot -->
+      <div class="mascot-container">
+        <svg class="mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6C9BD1;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#5BC0BE;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <path d="M 20 70 Q 30 50, 45 55 T 75 55 T 100 70 L 100 90 Q 60 100, 20 90 Z" 
+                fill="url(#waveGrad)" opacity="0.9"/>
+          <path d="M 25 65 Q 35 48, 48 52 T 73 52 T 95 65" 
+                fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+          <ellipse cx="45" cy="60" rx="8" ry="10" fill="#FFFFFF"/>
+          <ellipse cx="75" cy="60" rx="8" ry="10" fill="#FFFFFF"/>
+          <circle cx="47" cy="62" r="4" fill="#0B132B"/>
+          <circle cx="77" cy="62" r="4" fill="#0B132B"/>
+          <circle cx="48" cy="60" r="2" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="78" cy="60" r="2" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M 50 72 Q 60 78, 70 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+        </svg>
+      </div>
+      
+      <h1 id="home-greeting">Good afternoon</h1>
+      <p class="lede">Your journey at a glance · <span id="user-level" class="level-badge">⚡ Level 1</span> <span id="user-streak" class="streak-badge">🔥 0 day streak</span></p>
+      
+      <div class="grid-stats" id="home-stats"></div>
+      <div class="summary" id="home-summary"></div>
+    </section>
+
+    <section class="panel" id="tab-body">
+      <h1>Body</h1>
+      <p class="lede">Log gym / walk / run. Points hit Heart, Lungs & more.</p>
+      <div class="grid-stats" id="body-stats"></div>
+      <div class="row">
+        <label>Type
+          <select id="act-type"><option value="gym">Gym</option><option value="walk">Walk</option><option value="run" selected>Run</option></select>
+        </label>
+        <label>Minutes<input id="act-min" type="number" min="1" value="30" /></label>
+      </div>
+      <label>Distance km (optional)<input id="act-km" type="number" step="0.1" min="0" placeholder="e.g. 5" /></label>
+      <button class="primary" onclick="logActivity()">Award points</button>
+      <h2>History</h2>
+      <ul class="list" id="act-list"></ul>
+    </section>
+
+    <section class="panel" id="tab-life">
+      <h1>Daily</h1>
+      <p class="lede">Sleep, journal, consume — quick logs.</p>
+      <h2>Sleep</h2>
+      <div class="row">
+        <label>Minutes<input id="sleep-min" type="number" value="420" /></label>
+        <label>Quality 1–5<input id="sleep-q" type="number" min="1" max="5" value="4" /></label>
+      </div>
+      <button class="primary" onclick="logSleep()">Save sleep</button>
+      <ul class="list" id="sleep-list"></ul>
+      <h2>Journal</h2>
+      <label>Today<textarea id="journal-body" placeholder="How was the day?"></textarea></label>
+      <button class="primary" onclick="saveJournal()">Save entry</button>
+      <ul class="list" id="journal-list"></ul>
+      <h2>Consume</h2>
+      <div class="row">
+        <label>Substance
+          <select id="con-sub"><option value="cigarette">Cigarette</option><option value="cannabis">Cannabis</option></select>
+        </label>
+        <label>Qty<input id="con-qty" type="number" min="0.1" step="0.1" value="1" /></label>
+      </div>
+      <button class="primary" onclick="logConsume()">Log</button>
+      <div class="summary" id="con-summary" style="margin-top:.75rem"></div>
+      <ul class="list" id="con-list"></ul>
+    </section>
+
+    <section class="panel" id="tab-money">
+      <h1>Money</h1>
+      <p class="lede">Cashflow + saving goals.</p>
+      <div class="summary"><div><div class="meta">Balance</div><strong id="bal" style="font-size:1.5rem">€0.00</strong></div></div>
+      <div class="row">
+        <label>Direction
+          <select id="tx-dir"><option value="expense">Expense</option><option value="income">Income</option></select>
+        </label>
+        <label>Amount €<input id="tx-amt" type="number" min="0.01" step="0.01" value="10" /></label>
+      </div>
+      <label>Category<input id="tx-cat" value="general" /></label>
+      <button class="primary" onclick="addTx()">Add transaction</button>
+      <ul class="list" id="tx-list"></ul>
+      <h2>Saving goal</h2>
+      <div class="row">
+        <label>Name<input id="sg-name" placeholder="Emergency" /></label>
+        <label>Target €<input id="sg-target" type="number" value="500" /></label>
+      </div>
+      <label>Current €<input id="sg-cur" type="number" value="0" /></label>
+      <button class="primary" onclick="addSaving()">Create goal</button>
+      <ul class="list" id="sg-list"></ul>
+    </section>
+
+    <section class="panel" id="tab-goals">
+      <h1>Goals</h1>
+      <p class="lede">Roadmaps, milestones, todos.</p>
+      <label>New goal<input id="goal-title" placeholder="Learn guitar" /></label>
+      <button class="primary" onclick="addGoal()">Create</button>
+      <div id="goals-wrap"></div>
+      <p class="note">Offline preview. Open this HTML file in any browser — no npm needed.</p>
+    </section>
+  </div>
+
+  <nav class="tabs">
+    <button class="active" onclick="showTab('home', this)" aria-label="Home">
+      <span class="icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button onclick="showTab('body', this)" aria-label="Body">
+      <span class="icon">💪</span>
+      <span>Body</span>
+    </button>
+    <button onclick="showTab('life', this)" aria-label="Daily">
+      <span class="icon">📅</span>
+      <span>Daily</span>
+    </button>
+    <button onclick="showTab('money', this)" aria-label="Money">
+      <span class="icon">💰</span>
+      <span>Money</span>
+    </button>
+    <button onclick="showTab('goals', this)" aria-label="Goals">
+      <span class="icon">🎯</span>
+      <span>Goals</span>
+    </button>
+  </nav>
+
+  <script>
+    const KEY = "tides-app-v1";
+    const ONBOARDING_KEY = "tides-onboarding-done";
+    const STATS = ["heart","lungs","strength","endurance","recovery"];
+    const LABELS = { heart:"Heart", lungs:"Lungs", strength:"Strength", endurance:"Endurance", recovery:"Recovery" };
+    const BASE = {
+      gym: { heart:8, lungs:5, strength:15, endurance:6, recovery:2 },
+      walk: { heart:10, lungs:12, strength:2, endurance:8, recovery:6 },
+      run: { heart:14, lungs:15, strength:4, endurance:12, recovery:3 },
+    };
+    
+    let onboardingStep = 0;
+    const onboardingSteps = [
+      { title: "Welcome to Tides! 🌊", text: "Track your body, mind, money, and goals—all in one place. Your data stays private and works offline." },
+      { title: "Build Healthy Habits 💪", text: "Log activities, track sleep, journal your thoughts. Every action earns you points and levels you up!" },
+      { title: "Stay Motivated 🎯", text: "Set goals, build streaks, and watch Finn celebrate your progress. Let's ride the wave together!" }
+    ];
+    
+    function load() {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+      return { 
+        stats: Object.fromEntries(STATS.map(k => [k, 0])), 
+        activities: [], 
+        sleep: [], 
+        journal: [], 
+        consume: [], 
+        txs: [], 
+        savings: [], 
+        goals: [],
+        level: 1,
+        totalXP: 0,
+        lastActiveDate: today(),
+        streak: 0
+      };
+    }
+    
+    let db = load();
+    
+    function save() { 
+      localStorage.setItem(KEY, JSON.stringify(db)); 
+      render(); 
+    }
+    
+    function uid() { 
+      return crypto.randomUUID(); 
+    }
+    
+    function today() { 
+      return new Date().toISOString().slice(0,10); 
+    }
+    
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; 
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+    
+    function celebrate(emoji, text) {
+      const cel = document.getElementById("celebration");
+      const emojiEl = document.getElementById("celebration-emoji");
+      const textEl = document.getElementById("celebration-text");
+      emojiEl.textContent = emoji;
+      textEl.textContent = text;
+      cel.classList.add("active");
+      setTimeout(() => cel.classList.remove("active"), 2000);
+    }
+    
+    function updateStreak() {
+      const t = today();
+      if (db.lastActiveDate !== t) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toISOString().slice(0,10);
+        
+        if (db.lastActiveDate === yesterdayStr) {
+          db.streak = (db.streak || 0) + 1;
+          if (db.streak % 7 === 0) {
+            celebrate("🔥", `${db.streak} day streak! Amazing!`);
+          }
+        } else if (db.lastActiveDate < yesterdayStr) {
+          db.streak = 1;
+        }
+        db.lastActiveDate = t;
+        save();
+      }
+    }
+    
+    function addXP(amount) {
+      db.totalXP = (db.totalXP || 0) + amount;
+      const newLevel = Math.floor(db.totalXP / 100) + 1;
+      if (newLevel > (db.level || 1)) {
+        db.level = newLevel;
+        celebrate("⚡", `Level ${newLevel}! You're unstoppable!`);
+      }
+      save();
+    }
+    
+    function getGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) return "Good morning";
+      if (hour < 18) return "Good afternoon";
+      return "Good evening";
+    }
+    
+    function initOnboarding() {
+      if (!localStorage.getItem(ONBOARDING_KEY)) {
+        document.getElementById("onboarding").classList.add("active");
+      }
+    }
+    
+    function nextOnboarding() {
+      onboardingStep++;
+      if (onboardingStep >= onboardingSteps.length) {
+        document.getElementById("onboarding").classList.remove("active");
+        localStorage.setItem(ONBOARDING_KEY, "true");
+        celebrate("🎉", "Welcome aboard!");
+        return;
+      }
+      
+      const step = onboardingSteps[onboardingStep];
+      document.getElementById("onb-title").textContent = step.title;
+      document.getElementById("onb-text").textContent = step.text;
+      
+      const dots = document.querySelectorAll(".onboarding-dot");
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === onboardingStep);
+      });
+    }
+    function clamp(n,a,b){ return Math.min(b, Math.max(a,n)); }
+    function awards(type, durationMin, distanceKm) {
+      const mult = clamp(durationMin/30, 0.5, 3);
+      const out = {};
+      for (const k of STATS) out[k] = Math.round(BASE[type][k] * mult);
+      if ((type === "walk" || type === "run") && distanceKm > 0) {
+        out.lungs += Math.round(distanceKm * 2);
+        out.endurance += Math.round(distanceKm);
+      }
+      return out;
+    }
+    function showTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function logActivity() {
+      const type = document.getElementById("act-type").value;
+      const durationMin = Number(document.getElementById("act-min").value);
+      const kmRaw = document.getElementById("act-km").value;
+      const distanceKm = kmRaw === "" ? 0 : Number(kmRaw);
+      if (!durationMin) return toast("⚠️ Need minutes");
+      const a = awards(type, durationMin, distanceKm);
+      for (const k of STATS) db.stats[k] += a[k];
+      db.activities.unshift({ id: uid(), type, durationMin, distanceKm: distanceKm || null, at: new Date().toISOString(), awards: a });
+      
+      updateStreak();
+      addXP(durationMin);
+      
+      celebrate("💪", `Great workout! +${a.heart} Heart`);
+      save(); 
+      toast(`✨ +${a.heart} Heart · +${a.lungs} Lungs · +${durationMin} XP`);
+    }
+    function logSleep() {
+      db.sleep.unshift({ id: uid(), date: today(), durationMin: Number(document.getElementById("sleep-min").value), quality: Number(document.getElementById("sleep-q").value) });
+      save(); toast("Sleep saved");
+    }
+    function saveJournal() {
+      const body = document.getElementById("journal-body").value.trim();
+      if (!body) return toast("Write something");
+      const i = db.journal.findIndex(j => j.date === today());
+      const row = { id: uid(), date: today(), body };
+      if (i >= 0) db.journal[i] = row; else db.journal.unshift(row);
+      document.getElementById("journal-body").value = "";
+      save(); toast("Journal saved");
+    }
+    function logConsume() {
+      db.consume.unshift({ id: uid(), substance: document.getElementById("con-sub").value, quantity: Number(document.getElementById("con-qty").value), at: new Date().toISOString() });
+      save(); toast("Logged");
+    }
+    function addTx() {
+      db.txs.unshift({ id: uid(), direction: document.getElementById("tx-dir").value, amount: Number(document.getElementById("tx-amt").value), category: document.getElementById("tx-cat").value || "general", date: today() });
+      save(); toast("Transaction added");
+    }
+    function addSaving() {
+      const name = document.getElementById("sg-name").value.trim();
+      const target = Number(document.getElementById("sg-target").value);
+      const current = Number(document.getElementById("sg-cur").value);
+      if (!name || !target) return toast("Name + target needed");
+      db.savings.unshift({ id: uid(), name, target, current });
+      save(); toast("Goal created");
+    }
+    function addGoal() {
+      const title = document.getElementById("goal-title").value.trim();
+      if (!title) return toast("Title needed");
+      db.goals.unshift({ id: uid(), title, milestones: [{ id: uid(), title: "First milestone", done: false }], todos: [{ id: uid(), title: "First todo", done: false }], roadmap: [{ id: uid(), title: "Step 1", status: "todo" }] });
+      document.getElementById("goal-title").value = "";
+      save(); toast("Goal created");
+    }
+    function balance() { return db.txs.reduce((s, t) => s + (t.direction === "income" ? t.amount : -t.amount), 0); }
+    function consumeToday() {
+      const t = today(), map = {};
+      for (const c of db.consume) { if ((c.at || "").slice(0,10) !== t) continue; map[c.substance] = (map[c.substance] || 0) + c.quantity; }
+      return map;
+    }
+    function renderStats(elId) {
+      document.getElementById(elId).innerHTML = STATS.map(k => `<div class="stat"><span class="label">${LABELS[k]}</span><span class="value">${db.stats[k]}</span></div>`).join("");
+    }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function delAct(id) {
+      const a = db.activities.find(x => x.id === id);
+      if (a?.awards) for (const k of STATS) db.stats[k] = Math.max(0, db.stats[k] - (a.awards[k]||0));
+      db.activities = db.activities.filter(x => x.id !== id); save();
+    }
+    function toggleMS(gid, mid) { const g = db.goals.find(x => x.id === gid); const m = g?.milestones.find(x => x.id === mid); if (m) { m.done = !m.done; save(); } }
+    function toggleTodo(gid, tid) { const g = db.goals.find(x => x.id === gid); const t = g?.todos.find(x => x.id === tid); if (t) { t.done = !t.done; save(); } }
+    function render() {
+      renderStats("home-stats"); renderStats("body-stats");
+      const ct = consumeToday();
+      document.getElementById("home-summary").innerHTML = `
+        <div><div class="meta">Activities</div><strong>${db.activities.length}</strong></div>
+        <div><div class="meta">Balance</div><strong>€${balance().toFixed(2)}</strong></div>
+        <div><div class="meta">Goals</div><strong>${db.goals.length}</strong></div>
+        <div><div class="meta">Consume today</div><strong>${Object.keys(ct).length ? Object.entries(ct).map(([k,v])=>k+": "+v).join(" · ") : "none"}</strong></div>`;
+      document.getElementById("act-list").innerHTML = db.activities.slice(0,20).map(a => `<li><div><strong>${a.type}</strong> · ${a.durationMin} min${a.distanceKm!=null?" · "+a.distanceKm+" km":""}<div class="meta">${new Date(a.at).toLocaleString()}</div></div><button class="danger" onclick="delAct('${a.id}')">Del</button></li>`).join("") || "<li class='meta'>No activities yet</li>";
+      document.getElementById("sleep-list").innerHTML = db.sleep.slice(0,10).map(s => `<li><div><strong>${s.date}</strong> · ${s.durationMin} min · Q${s.quality}</div><button class="danger" onclick="db.sleep=db.sleep.filter(x=>x.id!=='${s.id}');save()">Del</button></li>`).join("");
+      document.getElementById("journal-list").innerHTML = db.journal.slice(0,8).map(j => `<li><div><strong>${j.date}</strong><div>${escapeHtml(j.body)}</div></div></li>`).join("");
+      document.getElementById("con-summary").innerHTML = `<div><div class="meta">Today</div><strong>${Object.keys(ct).length ? Object.entries(ct).map(([k,v])=>k+": "+v).join(" · ") : "none"}</strong></div>`;
+      document.getElementById("con-list").innerHTML = db.consume.slice(0,15).map(c => `<li><div><strong>${c.substance}</strong> · ${c.quantity}<div class="meta">${new Date(c.at).toLocaleString()}</div></div><button class="danger" onclick="db.consume=db.consume.filter(x=>x.id!=='${c.id}');save()">Del</button></li>`).join("");
+      document.getElementById("bal").textContent = "€" + balance().toFixed(2);
+      document.getElementById("tx-list").innerHTML = db.txs.slice(0,20).map(t => `<li><div><strong>${t.direction==="income"?"+":"−"}€${t.amount}</strong> <span class="meta">${t.category} · ${t.date}</span></div><button class="danger" onclick="db.txs=db.txs.filter(x=>x.id!=='${t.id}');save()">Del</button></li>`).join("");
+      document.getElementById("sg-list").innerHTML = db.savings.map(g => {
+        const pct = Math.min(100, Math.round((g.current/g.target)*100));
+        return `<li><div style="flex:1"><strong>${escapeHtml(g.name)}</strong><div class="meta">€${g.current} / €${g.target} · ${pct}%</div><div class="progress"><span style="width:${pct}%"></span></div></div><button class="danger" onclick="db.savings=db.savings.filter(x=>x.id!=='${g.id}');save()">Del</button></li>`;
+      }).join("");
+      document.getElementById("goals-wrap").innerHTML = db.goals.map(g => `
+        <div style="border-top:1px solid var(--line); padding:1rem 0; margin-top:.5rem">
+          <strong>${escapeHtml(g.title)}</strong>
+          <div class="meta" style="margin:.35rem 0">Milestones</div>
+          ${g.milestones.map(m => `<div class="check ${m.done?"done":""}"><input type="checkbox" ${m.done?"checked":""} onchange="toggleMS('${g.id}','${m.id}')" /><span>${escapeHtml(m.title)}</span></div>`).join("")}
+          <div class="meta" style="margin:.35rem 0">Todos</div>
+          ${g.todos.map(t => `<div class="check ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTodo('${g.id}','${t.id}')" /><span>${escapeHtml(t.title)}</span></div>`).join("")}
+          <div class="meta" style="margin:.35rem 0">Roadmap</div>
+          ${g.roadmap.map((n,i) => `<div class="check"><span class="meta">${i+1}.</span> <span>${escapeHtml(n.title)}</span></div>`).join("")}
+          <button class="danger" style="margin-top:.5rem" onclick="db.goals=db.goals.filter(x=>x.id!=='${g.id}');save()">Delete goal</button>
+        </div>`).join("") || "<p class='meta'>No goals yet</p>";
+    }
+    render();
+  </script>
+</body>
+</html>
+
